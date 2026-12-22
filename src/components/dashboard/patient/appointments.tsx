@@ -3,7 +3,7 @@
 import { Video } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Choices, ConfirmDialog, LoadError, PageTitle, PaidTag, StatusTag, TableSkeleton } from "@/components/dashboard/ui";
+import { Choices, ConfirmDialog, LoadError, PageTitle, PaidTag, StatusTag, TableSkeleton, useRows } from "@/components/dashboard/ui";
 import { EmptyState } from "@/components/shared/bits";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -29,6 +29,7 @@ export function MyAppointments() {
   const all = data?.data ?? [];
   const rows = all.filter((a) => (view === "all" ? true : view === "upcoming" ? OPEN.includes(a.status) : a.status === view));
   if (view === "upcoming") rows.sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime));
+  const { shown, pager } = useRows(rows);
   const count = (v: View) => all.filter((a) => (v === "upcoming" ? OPEN.includes(a.status) : a.status === v)).length;
 
   async function pay(id: string) {
@@ -75,8 +76,9 @@ export function MyAppointments() {
           {view === "upcoming" ? "When you book a consultation it appears here with its status and video link." : "Visits move here when their status changes."}
         </EmptyState>
       ) : (
+        <>
         <ul className="space-y-3">
-          {rows.map((a) => (
+          {shown.map((a) => (
             <li key={a._id} className="grid gap-4 rounded-xl border bg-card p-4 sm:p-5 lg:grid-cols-[11rem_1fr_auto] lg:items-center">
               <div className="border-b pb-3 lg:border-r lg:border-b-0 lg:pb-0">
                 <p className="font-heading text-xl font-semibold">{dayLabel(a.date)}</p>
@@ -119,6 +121,8 @@ export function MyAppointments() {
             </li>
           ))}
         </ul>
+        {pager}
+        </>
       )}
       <ConfirmDialog
         open={Boolean(cancelling)}

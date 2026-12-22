@@ -3,6 +3,7 @@
 import { Loader2, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { Pagination } from "@/components/shared/pagination";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { STATUS_LABEL } from "@/lib/constants";
@@ -43,9 +44,19 @@ export interface Column<T> {
   bare?: boolean;
 }
 
+/** Ten rows at a time for lists that arrive whole. */
+export function useRows<T>(rows: T[], size = 10) {
+  const [wanted, setPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(rows.length / size));
+  const page = Math.min(wanted, totalPages);
+  return { shown: rows.slice((page - 1) * size, page * size), pager: totalPages > 1 && <div className="mt-5"><Pagination page={page} totalPages={totalPages} onPage={setPage} /></div> };
+}
+
 /** A table on wide screens; on phones each row turns into a labelled card, so nothing scrolls sideways. */
 export function DataTable<T extends { _id: string }>({ rows, columns, caption }: { rows: T[]; columns: Column<T>[]; caption: string }) {
+  const { shown, pager } = useRows(rows);
   return (
+    <>
     <div className="overflow-hidden rounded-xl border bg-card">
       <table className="block w-full text-[0.95rem] md:table">
         <caption className="sr-only">{caption}</caption>
@@ -59,7 +70,7 @@ export function DataTable<T extends { _id: string }>({ rows, columns, caption }:
           </tr>
         </thead>
         <tbody className="block divide-y md:table-row-group">
-          {rows.map((row) => (
+          {shown.map((row) => (
             <tr key={row._id} className="block p-4 md:table-row md:p-0">
               {columns.map((c) => (
                 <td key={c.head} className={cn("flex items-start justify-between gap-4 py-1.5 md:table-cell md:px-4 md:py-3.5 md:align-middle", c.bare && "pt-3 md:pt-3.5", c.className)}>
@@ -72,6 +83,8 @@ export function DataTable<T extends { _id: string }>({ rows, columns, caption }:
         </tbody>
       </table>
     </div>
+    {pager}
+    </>
   );
 }
 

@@ -41,7 +41,7 @@ export default async function DoctorPage({ params, searchParams }: { params: Pro
   ];
 
   return (
-    <div className="wrap grid gap-10 py-10 lg:grid-cols-[1fr_27rem] lg:gap-14 lg:py-14">
+    <div className="wrap grid gap-10 py-10 *:min-w-0 lg:grid-cols-[1fr_27rem] lg:gap-14 lg:py-14">
       <div className="min-w-0">
         <div className="grid gap-6 sm:grid-cols-[15rem_1fr] sm:gap-8">
           <div className="relative aspect-[4/5] w-full max-w-60 overflow-hidden rounded-xl border bg-secondary">
