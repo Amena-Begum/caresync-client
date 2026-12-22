@@ -27,6 +27,8 @@ export function SavedSpecialists() {
           Tap the bookmark on any doctor to keep them here.
         </EmptyState>
       ) : (
+        <>
+        <h2 className="sr-only">Your specialists</h2>
         <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {data.data.map((d) => (
             <li key={d._id}>
@@ -34,6 +36,7 @@ export function SavedSpecialists() {
             </li>
           ))}
         </ul>
+        </>
       )}
     </>
   );

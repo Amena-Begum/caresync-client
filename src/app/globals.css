@@ -248,3 +248,8 @@
   3%, 97% { opacity: 1; }
   100% { offset-distance: 100%; opacity: 0; }
 }
+
+/* Sonner's own green is slightly too light for small text */
+[data-sonner-toaster][data-sonner-theme="light"] {
+  --success-text: #0a6b2c !important;
+}

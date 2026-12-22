@@ -28,6 +28,7 @@ export default function HowItWorksPage() {
       <div className="wrap py-12 lg:py-16">
         <PageIntro title="How CareSync works">Four steps for patients. No phone queues and no surprise fees.</PageIntro>
         <div className="mt-14">
+          <h2 className="sr-only">For patients</h2>
           <Steps />
         </div>
         <div className="mt-12 flex flex-wrap gap-3 lg:justify-center">
