@@ -3,7 +3,7 @@
 import { Loader2, Lock, MapPin, Video } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { api, ApiError, errorMessage } from "@/lib/api";
@@ -27,6 +27,17 @@ export function BookingPanel({ slots, role, phone, initialSlot, place: clinic }:
   const [form, setForm] = useState({ contactPhone: phone, symptoms: "", medicalHistory: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // state updates too late to stop a fast double click
+  // Going back from the payment page can restore this page exactly as it was left
+  useEffect(() => {
+    const wake = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      sending.current = false;
+      setBusy(false);
+    };
+    window.addEventListener("pageshow", wake);
+    return () => window.removeEventListener("pageshow", wake);
+  }, []);
   const today = slots.filter((s) => s.date === day);
   const slot = slots.find((s) => s._id === slotId) ?? null;
 
@@ -44,6 +55,7 @@ export function BookingPanel({ slots, role, phone, initialSlot, place: clinic }:
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending.current) return;
     if (!slot) {
       toast.error("Choose a time first.");
       return;
@@ -53,12 +65,14 @@ export function BookingPanel({ slots, role, phone, initialSlot, place: clinic }:
     if (form.symptoms.trim().length < 10) next.symptoms = "Describe your symptoms in at least 10 characters.";
     setErrors(next);
     if (Object.keys(next).length) return;
+    sending.current = true;
     setBusy(true);
     try {
       const res = await api<{ url: string }>("/api/appointments", { method: "POST", body: { slotId: slot._id, ...form } });
       toast.success("Your time is on hold. Opening the payment page…");
       window.location.assign(res.url);
     } catch (err) {
+      sending.current = false;
       setBusy(false);
       toast.error(errorMessage(err));
       if (err instanceof ApiError && err.status === 409) {

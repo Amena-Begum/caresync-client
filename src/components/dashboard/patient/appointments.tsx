@@ -2,7 +2,7 @@
 
 import { Video } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Choices, ConfirmDialog, LoadError, PageTitle, PaidTag, StatusTag, TableSkeleton, useRows } from "@/components/dashboard/ui";
 import { EmptyState } from "@/components/shared/bits";
 import { UserAvatar } from "@/components/shared/user-avatar";
@@ -25,6 +25,11 @@ export function MyAppointments() {
   const [paying, setPaying] = useState<string | null>(null);
   const { busy, run } = useAction();
   useLive(reload);
+  useEffect(() => {
+    const wake = () => setPaying(null);
+    window.addEventListener("pageshow", wake);
+    return () => window.removeEventListener("pageshow", wake);
+  }, []);
 
   const all = data?.data ?? [];
   const rows = all.filter((a) => (view === "all" ? true : view === "upcoming" ? OPEN.includes(a.status) : a.status === view));

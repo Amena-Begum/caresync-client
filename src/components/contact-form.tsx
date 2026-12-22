@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { Field } from "@/components/auth/form-bits";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ export function ContactForm({ name, email }: { name: string; email: string }) {
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false);
   const [ticket, setTicket] = useState<string | null>(null);
   const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -26,6 +27,8 @@ export function ContactForm({ name, email }: { name: string; email: string }) {
     };
     setErrors(next);
     if (Object.values(next).some(Boolean)) return;
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     try {
       const res = await api<{ ticketNumber: string; message: string }>("/api/contact", { method: "POST", auth: false, body: form });
@@ -35,6 +38,7 @@ export function ContactForm({ name, email }: { name: string; email: string }) {
     } catch (err) {
       toast.error(errorMessage(err));
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   }
