@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { DoctorCard } from "@/components/doctors/doctor-card";
 import { DoctorFilters, type FilterValues } from "@/components/doctors/filters";
 import { EmptyState, PageIntro } from "@/components/shared/bits";
@@ -35,6 +36,8 @@ export default async function SpecialistsPage({ searchParams }: { searchParams: 
     return `/specialists${q.size ? `?${q}` : ""}`;
   };
 
+  if (meta.total > 0 && page > meta.totalPages) redirect(href(meta.totalPages));
+
   return (
     <div className="wrap py-12 lg:py-16">
       <PageIntro title="Find a specialist">Every doctor here has passed a license check. Filter by what matters to you, then pick a time.</PageIntro>
@@ -52,6 +55,8 @@ export default async function SpecialistsPage({ searchParams }: { searchParams: 
         )}
       </p>
       {doctors.length ? (
+        <>
+        <h2 className="sr-only">Results</h2>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {doctors.map((d) => (
             <li key={d._id}>
@@ -59,6 +64,7 @@ export default async function SpecialistsPage({ searchParams }: { searchParams: 
             </li>
           ))}
         </ul>
+        </>
       ) : (
         <EmptyState
           title="No specialist matches this search"
