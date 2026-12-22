@@ -69,7 +69,7 @@ export function BookingPanel({ slots, role, phone, initialSlot, place: clinic }:
   }
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-xl border bg-card" aria-labelledby="book-title">
+    <form onSubmit={submit} noValidate className="rounded-xl border bg-card lg:max-h-[calc(100dvh-8.5rem)] lg:overflow-y-auto" aria-labelledby="book-title">
       <div className="p-5 sm:p-6">
         <h2 id="book-title" className="text-2xl font-semibold">
           Pick a time
@@ -185,10 +185,13 @@ export function BookingPanel({ slots, role, phone, initialSlot, place: clinic }:
                 </p>
               )}
             </div>
-            <Button type="submit" size="lg" className="w-full" disabled={busy}>
-              {busy ? <Loader2 className="animate-spin" /> : <Lock />} {busy ? "Holding your time…" : `Confirm and pay ${money(slot.fee)}`}
-            </Button>
             <p className="text-sm text-muted-foreground">Payment runs through SSLCommerz (sandbox). We hold this time for 20 minutes while you pay.</p>
+            {/* Stays in reach while the panel scrolls on short screens */}
+            <div className="lg:sticky lg:bottom-0 lg:-mx-6 lg:-mb-6 lg:border-t lg:bg-card lg:px-6 lg:py-4">
+              <Button type="submit" size="lg" className="w-full" disabled={busy}>
+                {busy ? <Loader2 className="animate-spin" /> : <Lock />} {busy ? "Holding your time…" : `Confirm and pay ${money(slot.fee)}`}
+              </Button>
+            </div>
           </div>
         )}
       </div>
