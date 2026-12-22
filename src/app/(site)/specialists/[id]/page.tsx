@@ -5,10 +5,12 @@ import { cache } from "react";
 import { BookingPanel } from "@/components/booking/booking-panel";
 import { SaveButton } from "@/components/doctors/save-button";
 import { Rating, Verified, Waveform } from "@/components/shared/bits";
+import { buttonVariants } from "@/components/ui/button";
 import { money, stamp } from "@/lib/format";
 import { serverApi, ServerApiError } from "@/lib/server-api";
 import { getSession, roleOf } from "@/lib/session";
 import type { Department, Doctor, Review, Slot } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface Detail {
   doctor: Doctor;
@@ -59,7 +61,12 @@ export default async function DoctorPage({ params, searchParams }: { params: Pro
               {doctor.clinicName}
               <span className="block text-muted-foreground">{[doctor.address, doctor.city].filter(Boolean).join(", ")}</span>
             </p>
-            <SaveButton doctorId={doctor._id} name={doctor.name} withLabel className="mt-5 self-start" />
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href="#book" className={cn(buttonVariants(), "lg:hidden")}>
+                Book a time
+              </a>
+              <SaveButton doctorId={doctor._id} name={doctor.name} withLabel />
+            </div>
           </div>
         </div>
 
@@ -123,7 +130,7 @@ export default async function DoctorPage({ params, searchParams }: { params: Pro
         </section>
       </div>
 
-      <aside className="lg:sticky lg:top-28 lg:self-start">
+      <aside id="book" className="scroll-mt-24 lg:sticky lg:top-28 lg:self-start">
         <BookingPanel slots={slots} role={session ? roleOf(session.user) : null} phone={session?.user.phone ?? ""} initialSlot={slot} place={`${doctor.clinicName}, ${doctor.city}`} />
       </aside>
     </div>
