@@ -19,6 +19,7 @@ const COLUMNS = [
       { href: "/about", label: "About Us" },
       { href: "/contact", label: "Contact & Support" },
       { href: "/register?role=doctor", label: "Join as a Doctor" },
+      { href: "/privacy", label: "Privacy" },
     ],
   },
 ];
