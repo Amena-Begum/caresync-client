@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { LoadError, PageTitle, TableSkeleton } from "@/components/dashboard/ui";
 import { DoctorCard } from "@/components/doctors/doctor-card";
+import { rememberSaved } from "@/components/doctors/save-button";
 import { EmptyState } from "@/components/shared/bits";
 import { buttonVariants } from "@/components/ui/button";
 import { useApi } from "@/hooks/use-api";
@@ -10,6 +12,9 @@ import type { Doctor } from "@/lib/types";
 
 export function SavedSpecialists() {
   const { data, loading, error, reload } = useApi<{ data: Doctor[] }>("/api/users/saved");
+  useEffect(() => {
+    if (data) rememberSaved(data.data.map((d) => d._id));
+  }, [data]);
   return (
     <>
       <PageTitle title="Saved specialists" text="Doctors you bookmarked, ready for a quick booking." />

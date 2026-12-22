@@ -21,6 +21,9 @@ const update = (next: Set<string> | null) => {
   listeners.forEach((fn) => fn());
 };
 
+/** Lets a page that already holds the saved list fill the store, so its bookmarks are right from the first paint. */
+export const rememberSaved = (ids: string[]) => update(new Set(ids));
+
 export function SaveButton({ doctorId, name, withLabel = false, className }: { doctorId: string; name: string; withLabel?: boolean; className?: string }) {
   const router = useRouter();
   const { data: session } = useSession();
@@ -32,7 +35,7 @@ export function SaveButton({ doctorId, name, withLabel = false, className }: { d
     if (role !== "patient" || saved || loading) return;
     loading = true;
     api<{ ids: string[] }>("/api/users/saved")
-      .then((r) => update(new Set(r.ids)))
+      .then((r) => saved ?? update(new Set(r.ids)))
       .catch(() => {})
       .finally(() => {
         loading = false;
