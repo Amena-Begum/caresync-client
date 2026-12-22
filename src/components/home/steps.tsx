@@ -13,8 +13,9 @@ export const STEPS = [
 /** Four steps on one strip: the line passes through a beat for each of them. */
 export function Steps() {
   return (
-    <div>
-      <motion.svg viewBox="0 0 1200 90" preserveAspectRatio="none" className="hidden h-24 w-full lg:block" aria-hidden initial={{ clipPath: "inset(0 100% 0 0)" }} whileInView={{ clipPath: "inset(0 0% 0 0)" }} viewport={{ once: true, amount: 0.8 }} transition={{ duration: 2.2, ease: "easeInOut" }}>
+    // The wrapper is watched, not the line: a fully clipped element never counts as in view
+    <motion.div initial="hidden" whileInView="drawn" viewport={{ once: true, amount: 0.4 }}>
+      <motion.svg viewBox="0 0 1200 90" preserveAspectRatio="none" className="hidden h-24 w-full lg:block" aria-hidden variants={{ hidden: { clipPath: "inset(0 100% 0 0)" }, drawn: { clipPath: "inset(0 0% 0 0)" } }} transition={{ duration: 2.2, ease: "easeInOut" }}>
         <path d={ecgPath([0.7, 0.8, 0.9, 1], 300, 70, 62)} className="trace" />
       </motion.svg>
       <ol className="grid gap-x-8 gap-y-8 border-l-2 border-primary pl-6 lg:grid-cols-4 lg:border-0 lg:pl-0">
@@ -27,6 +28,6 @@ export function Steps() {
           </li>
         ))}
       </ol>
-    </div>
+    </motion.div>
   );
 }

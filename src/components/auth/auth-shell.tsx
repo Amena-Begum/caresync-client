@@ -13,8 +13,8 @@ export function AuthShell({ title, points, children }: { title: string; points: 
             ))}
           </ul>
         </div>
-        <svg viewBox="0 0 900 130" className="w-full" aria-hidden>
-          <path d={ecgPath([0.8, 0.95, 0.75, 0.9], 225, 100, 84)} pathLength={1} className="trace draw" style={{ vectorEffect: "none", "--draw-time": "2.6s" } as React.CSSProperties} />
+        <svg viewBox="0 0 900 130" className="w-full animate-[reveal_2.6s_ease-out_both]" aria-hidden>
+          <path d={ecgPath([0.8, 0.95, 0.75, 0.9], 225, 100, 84)} className="trace" />
         </svg>
       </aside>
       <div className="flex items-center px-4 py-12 sm:px-8 lg:py-16">

@@ -25,7 +25,7 @@ export function ColumnChart({ title, data, format = (n) => n.toLocaleString("en-
         <div className="mt-6 grid grid-cols-[auto_1fr] gap-x-3">
           <div className="flex h-52 flex-col justify-between text-right text-xs text-muted-foreground" aria-hidden>
             {[top, top / 2, 0].map((t) => (
-              <span key={t} className="-translate-y-1/2 last:translate-y-1/2">
+              <span key={t} className="first:-translate-y-1/2 last:translate-y-1/2">
                 {format(t)}
               </span>
             ))}
