@@ -21,8 +21,16 @@ export interface FilterValues {
 export function DoctorFilters({ values, departments, cities }: { values: FilterValues; departments: Department[]; cities: string[] }) {
   const router = useRouter();
   const [form, setForm] = useState(values);
+  const [applied, setApplied] = useState(values);
   const [pending, start] = useTransition();
   const label = "mb-1.5 block text-sm font-semibold";
+
+  // When the URL changes, take over only the fields that changed, so text still being typed is not lost
+  const changed = Object.entries(values).filter(([k, v]) => applied[k as keyof FilterValues] !== v);
+  if (changed.length) {
+    setApplied(values);
+    setForm({ ...form, ...Object.fromEntries(changed) });
+  }
 
   function go(next: FilterValues) {
     if (next.minFee && next.maxFee && Number(next.minFee) > Number(next.maxFee)) {

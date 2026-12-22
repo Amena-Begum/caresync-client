@@ -39,7 +39,7 @@ export default async function SpecialistsPage({ searchParams }: { searchParams: 
     <div className="wrap py-12 lg:py-16">
       <PageIntro title="Find a specialist">Every doctor here has passed a license check. Filter by what matters to you, then pick a time.</PageIntro>
       <div className="mt-8">
-        <DoctorFilters key={query.toString()} values={{ ...values, sort: values.sort || "rating" }} departments={departments.data} cities={home.data.stats.cities} />
+        <DoctorFilters values={{ ...values, sort: values.sort || "rating" }} departments={departments.data} cities={home.data.stats.cities} />
       </div>
       <p className="mt-8 mb-4 flex flex-wrap justify-between gap-2 text-muted-foreground" role="status">
         <span>
