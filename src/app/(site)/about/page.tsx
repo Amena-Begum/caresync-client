@@ -15,7 +15,14 @@ const STANDARDS = [
   ["Private by default", "Symptoms and notes are visible to you and the doctor you booked. Admins see bookings, not medical details."],
   ["AI with limits", "The assistant suggests a department. It never diagnoses, never prescribes and sends emergencies to 999."],
 ];
-const ROLES = ["Chair, clinical standards", "Cardiac care pathways", "Child health and vaccines", "Primary care and referrals"];
+const ADVISES: Record<string, string> = {
+  cardiology: "Advises on heart care",
+  neurology: "Advises on brain and nerve care",
+  pediatrics: "Advises on child health",
+  dermatology: "Advises on skin care",
+  orthopedics: "Advises on bone and joint care",
+  "general-medicine": "Advises on primary care and referrals",
+};
 
 export default async function AboutPage() {
   const [home, clinics] = await Promise.all([
@@ -56,14 +63,14 @@ export default async function AboutPage() {
         <h2 className="text-4xl font-bold">Healthcare advisory team</h2>
         <p className="mt-3 max-w-[56ch] text-muted-foreground">Our most experienced doctors review how the platform works and what the assistant is allowed to say.</p>
         <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
-          {home.data.map((d, i) => (
+          {home.data.map((d) => (
             <li key={d._id}>
               <Link href={`/specialists/${d._id}`} className="group block">
                 <span className="relative block aspect-[4/5] overflow-hidden rounded-xl border bg-secondary">
                   {d.image && <Image src={d.image} alt={`Portrait of ${d.name}`} fill sizes="(min-width:1024px) 18rem, 50vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />}
                 </span>
                 <span className="mt-4 block font-heading text-xl font-semibold group-hover:text-primary">{d.name}</span>
-                <span className="block text-muted-foreground">{ROLES[i]}</span>
+                <span className="block text-muted-foreground">{ADVISES[d.department] ?? d.title}</span>
                 <span className="block text-sm text-muted-foreground">{d.experienceYears} years in practice</span>
               </Link>
             </li>
