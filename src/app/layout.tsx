@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: { default: "CareSync: specialist appointments and telehealth", template: "%s | CareSync" },
   description,
   openGraph: { title: "CareSync: specialist appointments and telehealth", description, type: "website", siteName: "CareSync" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
